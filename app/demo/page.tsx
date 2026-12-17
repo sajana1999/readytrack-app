@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { evaluateComplianceStatus, type ComplianceAsset, type ComplianceStatus } from '@/utils/complianceEngine';
 import { dict, type Dict, type Lang } from '@/utils/i18n';
+import AuthButton from '@/app/AuthButton';
 
 /* ---------- Types & demo data ---------- */
 type Category = 'TOOL' | 'VAN' | 'SUB';
@@ -141,6 +142,7 @@ export default function Page() {
           <button onClick={() => setScopeOpen(true)} className={`${btn} border-2 border-slate-500 hover:bg-slate-800`}>
             <Info className="h-5 w-5" /> {T.scope}
           </button>
+          <AuthButton />
         </div>
         {offline && (
           <div className="bg-amber-300 px-4 py-2 text-center text-sm font-bold text-slate-950">
