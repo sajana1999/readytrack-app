@@ -43,6 +43,14 @@ const en = {
     mvp: 'Semester MVP', future: 'Future scope',
     mvpList: ['Compliance traffic-light dashboard (tools, vans, subcontractors)', '§ 48b EStG tax firewall with 30-day warning', 'AI sticker extraction with 1-tap human confirmation', 'Offline queue simulation (dead zones)', '1-Click Jobsite Pass with QR and PDF proof'],
     futureList: ['Real OCR / vision model and cloud sync', 'Live QR verification endpoint for inspectors', 'Accounting integration (DATEV) to block payouts', 'Automatic reminders by e-mail and WhatsApp', 'Multi-user roles and audit log'],
+    addAsset: 'Add item', editAsset: 'Edit item', deleteAsset: 'Delete', actions: 'Actions',
+    fName: 'Name', fCategory: 'Category', fExpiry: 'Expiry date', save: 'Save', cancel: 'Cancel',
+    nameHint: 'e.g. Bosch Hammer Drill #05',
+    added: (n: string) => `Added: ${n}`, updated: (n: string) => `Saved: ${n}`, deleted: (n: string) => `Deleted: ${n}`,
+    deleteQ: (n: string) => `Delete ${n}?`, deleteHint: 'This cannot be undone. The change is recorded in the audit log.',
+    noItems: 'No equipment yet. Add your first tool, van or subcontractor.',
+    readOnly: 'View only. Your role cannot change data.', noPerm: 'You do not have permission to do that.',
+    hello: (n: string) => `Hello, ${n}`,
 };
 
 const de: typeof en = {
@@ -88,6 +96,14 @@ const de: typeof en = {
     mvp: 'Semester-MVP', future: 'Zukünftiger Umfang',
     mvpList: ['Prüfampel-Dashboard (Werkzeuge, Fahrzeuge, Nachunternehmer)', '§-48b-EStG-Steuer-Firewall mit 30-Tage-Warnung', 'KI-Plakettenerkennung mit 1-Tipp-Bestätigung', 'Offline-Warteschlange (Funklöcher)', '1-Klick-Baustellen-Nachweis mit QR und PDF'],
     futureList: ['Echte OCR / Vision-Modelle und Cloud-Sync', 'Live-QR-Prüfseite für Kontrolleure', 'Buchhaltungs-Anbindung (DATEV) zum Sperren von Zahlungen', 'Automatische Erinnerungen per E-Mail und WhatsApp', 'Mehrbenutzer-Rollen und Audit-Log'],
+    addAsset: 'Eintrag hinzufügen', editAsset: 'Eintrag bearbeiten', deleteAsset: 'Löschen', actions: 'Aktionen',
+    fName: 'Name', fCategory: 'Kategorie', fExpiry: 'Ablaufdatum', save: 'Speichern', cancel: 'Abbrechen',
+    nameHint: 'z. B. Bosch Bohrhammer #05',
+    added: (n) => `Hinzugefügt: ${n}`, updated: (n) => `Gespeichert: ${n}`, deleted: (n) => `Gelöscht: ${n}`,
+    deleteQ: (n) => `${n} löschen?`, deleteHint: 'Das kann nicht rückgängig gemacht werden. Die Änderung wird im Audit-Log festgehalten.',
+    noItems: 'Noch keine Einträge. Füge dein erstes Werkzeug, Fahrzeug oder deinen ersten Nachunternehmer hinzu.',
+    readOnly: 'Nur Ansicht. Deine Rolle darf keine Daten ändern.', noPerm: 'Dafür fehlt dir die Berechtigung.',
+    hello: (n) => `Hallo, ${n}`,
 };
 
 export const dict = { en, de };
