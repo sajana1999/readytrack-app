@@ -52,7 +52,7 @@ export default async function AuditPage() {
                     {e.details?.payout_held ? ' · payout on hold' : ''}
                   </p>
                 </div>
-                <p className="text-sm text-slate-700">{e.user_id ? names.get(e.user_id) ?? 'Unknown' : 'System'} · {new Date(e.created_at).toLocaleString('de-DE')}</p>
+                <p className="text-sm text-slate-700">{e.user_id ? names.get(e.user_id) ?? 'Unknown' : 'System'} · {new Date(e.created_at).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}</p>
               </li>
             );
           })}

@@ -71,7 +71,7 @@ function QrSvg({ seed, label }: { seed: string; label: string }) {
 }
 
 /* ---------- Page ---------- */
-export default function Page() {
+function DemoApp() {
   const [lang, setLang] = useState<Lang>('en');
   const T = dict[lang];
   const fmt = (date: string) => new Date(date).toLocaleDateString(T.locale);
@@ -437,4 +437,11 @@ function ScopeDrawer({ T, onClose }: { T: Dict; onClose: () => void }) {
       </aside>
     </div>
   );
+}
+
+export default function Page() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
+  return <DemoApp />;
 }

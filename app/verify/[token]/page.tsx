@@ -50,7 +50,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ token: 
           <div><p className="text-sm font-bold text-slate-700">ReadyTrack · Baustellen-Nachweis</p><h1 className="text-2xl font-black">{pass.company}</h1></div>
         </div>
         <div className="space-y-2 border-b-4 border-slate-900 pb-4">
-          <p className="flex items-center gap-2 text-sm font-bold"><Clock className="h-4 w-4" /> Issued / Ausgestellt: {new Date(pass.issued_at).toLocaleString('de-DE')} · Valid until / Gültig bis: {new Date(pass.expires_at).toLocaleString('de-DE')}</p>
+          <p className="flex items-center gap-2 text-sm font-bold"><Clock className="h-4 w-4" /> Issued / Ausgestellt: {new Date(pass.issued_at).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })} · Valid until / Gültig bis: {new Date(pass.expires_at).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}</p>
           <p className={`inline-block rounded-full border-2 px-3 py-1 text-sm font-black ${open ? BADGE.EXPIRED.cls : BADGE.VALID.cls}`}>
             {open ? `${open} item(s) need action / Handlungsbedarf` : 'All items compliant / Alle Einträge konform'}
           </p>
