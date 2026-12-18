@@ -40,3 +40,10 @@ body {
   .rt-fade-up { animation: none; opacity: 1; }
   .rt-light { animation: none; opacity: 1; }
 }
+
+/* ---- Print only the jobsite pass (used by "Print / Save as PDF") ---- */
+@media print {
+  body * { visibility: hidden; }
+  #pass-sheet, #pass-sheet * { visibility: visible; }
+  #pass-sheet { position: absolute; left: 0; top: 0; width: 100%; padding: 24px; }
+}

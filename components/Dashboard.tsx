@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useEffect } from 'react';
 import {
-  Search, Wrench, Truck, HardHat, AlertTriangle, CheckCircle2, XCircle, X, Loader2, Plus, Pencil, Trash2, ShieldCheck,
+  Search, Wrench, Truck, HardHat, AlertTriangle, CheckCircle2, XCircle, X, Loader2, Plus, Pencil, Trash2, ShieldCheck, ScanLine, QrCode, ListChecks,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import { evaluateComplianceStatus, type ComplianceStatus } from '@/utils/complianceEngine';
@@ -11,6 +11,8 @@ import { friendlyError } from '@/utils/errors';
 import { useToast } from '@/components/ToastProvider';
 import TrafficLight from '@/components/TrafficLight';
 import SignOutButton from '@/app/SignOutButton';
+import ScanModal from '@/components/ScanModal';
+import PassModal from '@/components/PassModal';
 
 type Category = 'tool' | 'van' | 'ladder' | 'subcontractor' | 'staff';
 type Main = 'tool' | 'van' | 'subcontractor';
@@ -144,6 +146,8 @@ export default function Dashboard({ initialAssets, companyId, companyName, city,
   const [form, setForm] = useState<{ asset?: DbAsset } | null>(null);
   const [deleting, setDeleting] = useState<DbAsset | null>(null);
   const [delBusy, setDelBusy] = useState(false);
+  const [scanOpen, setScanOpen] = useState(false);
+  const [passOpen, setPassOpen] = useState(false);
 
   const canEdit = role !== 'auditor';
   const canDelete = role === 'owner' || role === 'admin';
@@ -221,6 +225,7 @@ export default function Dashboard({ initialAssets, companyId, companyName, city,
             ))}
           </div>
           <div className="hidden text-right text-sm md:block"><p className="font-bold">{email}</p><p className="capitalize text-slate-300">{role}</p></div>
+          {canDelete && <a href="/audit" className={`${btn} border-2 border-slate-500 text-white hover:bg-slate-800`}><ListChecks className="h-5 w-5" /> {T.auditLog}</a>}
           <SignOutButton variant="dark" />
         </div>
       </header>
@@ -232,9 +237,13 @@ export default function Dashboard({ initialAssets, companyId, companyName, city,
             <h2 className="text-3xl font-black tracking-tight">{T.title}</h2>
             <p className="text-slate-700">{T.subtitle}</p>
           </div>
-          {canEdit
-            ? <button onClick={() => setForm({})} className={`${btn} bg-amber-400 text-slate-950 shadow hover:bg-amber-300`}><Plus className="h-5 w-5" /> {T.addAsset}</button>
-            : <p className="rounded-lg bg-white px-4 py-3 text-sm font-semibold ring-1 ring-slate-300">{T.readOnly}</p>}
+          <div className="flex flex-wrap gap-3">
+            {canEdit && <button onClick={() => setScanOpen(true)} className={`${btn} bg-slate-900 text-white shadow hover:bg-slate-800`}><ScanLine className="h-5 w-5" /> {T.scan}</button>}
+            <button onClick={() => setPassOpen(true)} className={`${btn} bg-amber-400 text-slate-950 shadow hover:bg-amber-300`}><QrCode className="h-5 w-5" /> {T.pass}</button>
+            {canEdit
+              ? <button onClick={() => setForm({})} className={`${btn} border-2 border-slate-900 bg-white hover:bg-slate-100`}><Plus className="h-5 w-5" /> {T.addAsset}</button>
+              : <p className="rounded-lg bg-white px-4 py-3 text-sm font-semibold ring-1 ring-slate-300">{T.readOnly}</p>}
+          </div>
         </div>
 
         {flagged.length > 0 && (
@@ -320,6 +329,8 @@ export default function Dashboard({ initialAssets, companyId, companyName, city,
         <p className="pb-4 text-center text-sm text-slate-600"><a href="/demo" className="underline">Demo</a></p>
       </main>
 
+      {scanOpen && <ScanModal T={T} fmt={fmt} assets={assets} onClose={() => setScanOpen(false)} onConfirm={(v, existing) => save(v, existing)} />}
+      {passOpen && <PassModal T={T} fmt={fmt} assets={rows} companyId={companyId} companyName={companyName} userId={userId} onClose={() => setPassOpen(false)} />}
       {form && <AssetForm T={T} initial={form.asset} onClose={() => setForm(null)} onSave={(v) => save(v, form.asset)} />}
       {deleting && (
         <Modal title={T.deleteQ(deleting.name)} onClose={() => setDeleting(null)} close={T.close}>

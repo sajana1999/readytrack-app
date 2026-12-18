@@ -51,6 +51,10 @@ const en = {
     noItems: 'No equipment yet. Add your first tool, van or subcontractor.',
     readOnly: 'View only. Your role cannot change data.', noPerm: 'You do not have permission to do that.',
     hello: (n: string) => `Hello, ${n}`,
+    auditLog: 'Audit log', pickAsset: 'Which item is this?', newItem: 'New item',
+    simNote: 'Demo extraction. Real AI reading of photos comes in a later step.',
+    copyLink: 'Copy link', copied: 'Link copied', printPdf: 'Print / Save as PDF',
+    passValid: 'Link valid for 24 hours. Anyone with the QR code can view this list.', passCreating: 'Creating jobsite pass…',
 };
 
 const de: typeof en = {
@@ -104,6 +108,10 @@ const de: typeof en = {
     noItems: 'Noch keine Einträge. Füge dein erstes Werkzeug, Fahrzeug oder deinen ersten Nachunternehmer hinzu.',
     readOnly: 'Nur Ansicht. Deine Rolle darf keine Daten ändern.', noPerm: 'Dafür fehlt dir die Berechtigung.',
     hello: (n) => `Hallo, ${n}`,
+    auditLog: 'Audit-Log', pickAsset: 'Welcher Eintrag ist das?', newItem: 'Neuer Eintrag',
+    simNote: 'Demo-Erkennung. Das echte KI-Auslesen von Fotos folgt in einem späteren Schritt.',
+    copyLink: 'Link kopieren', copied: 'Link kopiert', printPdf: 'Drucken / Als PDF speichern',
+    passValid: 'Link 24 Stunden gültig. Jeder mit dem QR-Code kann diese Liste sehen.', passCreating: 'Baustellen-Nachweis wird erstellt…',
 };
 
 export const dict = { en, de };
